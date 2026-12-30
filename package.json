@@ -1,0 +1,22 @@
+{
+  "name": "openagent-eval-mesh",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "local": "node scripts/build.mjs --local",
+    "dev": "npm run local && node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "e2e": "playwright test",
+    "check": "node upstream/conformance/check_site.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "6.0.1",
+    "@playwright/test": "1.66.1",
+    "esbuild": "^0.27.0",
+    "lucide": "1.97.0"
+  }
+}
