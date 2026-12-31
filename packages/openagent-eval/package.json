@@ -1,0 +1,10 @@
+{
+  "name": "openagent-eval",
+  "version": "0.1.0",
+  "description": "Compare structured agent replies to tool receipts, offline.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.js",
+  "bin": { "openagent-eval": "./cli.js" },
+  "engines": { "node": ">=22" }
+}

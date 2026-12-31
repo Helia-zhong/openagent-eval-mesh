@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmark registry | OpenAgent Eval Mesh</title>
+  <link rel="icon" href="mark.svg"><link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+  <header></header>
+  <main class="wrap">
+    <div class="row intro"><div><div class="eyebrow"><i data-lucide="database"></i>Public benchmark <span>/</span> Parcel desk v1</div><h1>Benchmark registry</h1></div>
+    <div class="actions"><a class="btn" href="cases.json" download><i data-lucide="file-json"></i>Cases</a><a class="btn primary" id="open">Open workbench <i data-lucide="arrow-up-right"></i></a></div></div>
+    <div class="row tools"><div id="filters" role="group" aria-label="Suites"></div>
+      <label class="search"><i data-lucide="search"></i><input type="search" id="query" aria-label="Find a case" placeholder="Find a case"></label></div>
+    <div class="workspace"><section id="list" aria-label="Test cases"></section><aside id="detail" aria-label="Case inspector" tabindex="-1"></aside></div>
+  </main>
+  <footer></footer>
+</body>
+</html>

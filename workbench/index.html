@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workbench | OpenAgent Eval Mesh</title>
+  <link rel="icon" href="mark.svg"><link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+  <header></header>
+  <main class="wrap">
+    <div class="row intro">
+      <div><div class="eyebrow"><i data-lucide="package"></i>Parcel desk <span>/</span> Support agent</div>
+      <h1>Evaluation workbench</h1></div>
+      <div class="actions"><button class="btn" id="import"><i data-lucide="upload"></i>Import</button>
+        <button class="btn" id="export"><i data-lucide="download"></i>Export</button>
+        <button class="btn primary" id="run"><i data-lucide="play"></i>Run evaluation</button></div>
+    </div>
+    <div class="row setup">
+      <div class="actions"><label>Recording <select id="version"><option>v1.0</option><option selected>v1.1</option><option>v1.2</option></select></label>
+      <span class="muted">vs</span><button class="plain" id="baseline" title="Set the current recording as baseline"></button></div>
+      <button class="plain" id="source"></button>
+    </div>
+    <section id="summary" aria-label="Run summary"></section>
+    <div class="row tools"><div id="filters" role="group" aria-label="Filter by outcome"></div>
+      <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Find a case" aria-label="Find a case"></label>
+    </div>
+    <div class="workspace"><section aria-label="Test cases" id="list"></section>
+      <aside aria-label="Case inspector" id="detail" tabindex="-1"></aside></div>
+  </main>
+  <footer></footer>
+  <dialog id="consent" aria-labelledby="consentHeading"><form method="dialog">
+    <div class="symbol"><i data-lucide="network"></i></div><h2 id="consentHeading">Connect to the registry?</h2>
+    <p id="host"></p><p>Read 24 public test cases through the registry's action bridge. The registry sees your connection and caller origin. No replies, keys or private context are included in the request.</p>
+    <pre>get_suite_cases({})</pre>
+    <div class="actions"><button class="btn" value="deny" autofocus>Deny</button><button class="btn" value="tab">Allow for tab</button><button class="btn primary" value="once">Allow once</button></div>
+  </form></dialog>
+  <dialog id="modal" aria-labelledby="heading"><form method="dialog"><div class="row"><h2 id="heading"></h2><button class="plain" aria-label="Close" value="close" autofocus><i data-lucide="x"></i></button></div><div id="body"></div></form></dialog>
+</body>
+</html>
