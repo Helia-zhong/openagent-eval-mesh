@@ -78,13 +78,13 @@ $('#host').textContent=registry;
 $('#run').onclick=async()=>{
   if (busy) return;
   busy=true;
-  const controls=['#run','#version','#import','#baseline','#past'].map($);
+  const controls=['#run','#version','#import','#baseline','#past','#revoke'].map($);
   controls.forEach(el=>el.disabled=true);
   try {
     const decision=tabConsent?'tab':await popup('#consent');
     if (!['once','tab'].includes(decision)) return notify('Request declined. No registry contact.');
     tabConsent=decision==='tab';
-    $('#run').textContent='Connecting...';
+    $('#run span').textContent='Connecting...';
     const remote=await fromRegistry(decision);
     commit(version,remote.cases,remote.receipt);
     notify(`Verified ${report.total} registry cases. ${report.passed} passed.`);
@@ -92,15 +92,19 @@ $('#run').onclick=async()=>{
   finally {
     busy=false;
     controls.forEach(el=>el.disabled=false);
-    $('#run').innerHTML=`${icon('play')}Run evaluation`;
-    draw();
+    $('#run span').textContent='Run evaluation';
+    $('#revoke').hidden=!tabConsent;
   }
 };
-$('#source').onclick=async()=>{
-  const choice=await modal('Run provenance',`<p>${isPublic(version)?'Synthetic parcel support replies, scored locally. No model was called.':'Your JSON replies were scored in memory.'}</p>
-    ${receipt?`<h3>Cross-origin receipt</h3><pre>${json(receipt)}</pre>`:'<p>Bundled benchmark &middot; No registry request for this replay.</p>'}
-    ${tabConsent?'<button class="btn" value="revoke">Revoke tab consent</button>':''}`);
-  if (choice==='revoke') {tabConsent=false;notify('Tab consent revoked.');}
+$('#revoke').onclick=()=>{
+  tabConsent=false;
+  $('#revoke').hidden=true;
+  $('#run').focus();
+  notify('Tab consent revoked.');
+};
+$('#source').onclick=()=>{
+  modal('Run provenance',`<p>${isPublic(version)?'Synthetic parcel support replies, scored locally. No model was called.':'Your JSON replies were scored in memory.'}</p>
+    ${receipt?`<h3>Cross-origin receipt</h3><pre>${json(receipt)}</pre>`:'<p>Bundled benchmark &middot; No registry request for this replay.</p>'}`);
 };
 $('#baseline').onclick=async()=>{
   const key=version;

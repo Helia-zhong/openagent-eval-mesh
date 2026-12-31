@@ -38,6 +38,8 @@ h3{font-size:12px;font-weight:560;margin-bottom:7px}
 .setup{font-size:13px;margin:0 0 15px;gap:12px}
 .setup label{display:flex;align-items:center;gap:9px}
 .setup .actions{gap:15px}
+.provenance{flex-wrap:wrap}
+#revoke[hidden]{display:none}
 select{height:32px;padding:0 9px;min-width:78px;color:var(--ink)}
 #baseline{color:var(--ink);gap:6px}
 #baseline svg,#source svg:last-child{width:14px;color:var(--muted)}

@@ -14,12 +14,13 @@
       <h1>Evaluation workbench</h1></div>
       <div class="actions"><button class="btn" id="import"><i data-lucide="upload"></i>Import</button>
         <button class="btn" id="export"><i data-lucide="download"></i>Export</button>
-        <button class="btn primary" id="run"><i data-lucide="play"></i>Run evaluation</button></div>
+        <button class="btn primary" id="run"><i data-lucide="play"></i><span>Run evaluation</span></button></div>
     </div>
     <div class="row setup">
       <div class="actions"><label>Recording <select id="version"><option>v1.0</option><option selected>v1.1</option><option>v1.2</option></select></label>
       <span class="muted">vs</span><button class="plain" id="baseline" title="Set the current recording as baseline"></button></div>
-      <button class="plain" id="source"></button>
+      <div class="actions provenance"><button class="plain" id="source"></button>
+        <button class="plain" id="revoke" hidden><i data-lucide="unplug"></i>Revoke tab consent</button></div>
     </div>
     <section id="summary" aria-label="Run summary"></section>
     <div class="row tools"><div id="filters" role="group" aria-label="Filter by outcome"></div>
