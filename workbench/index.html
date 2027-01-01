@@ -5,10 +5,15 @@
   <title>Workbench | OpenAgent Eval Mesh</title>
   <link rel="icon" href="mark.svg"><link rel="agent-manifest" href="./agent-manifest.json">
   <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+  <style>
+    #startup{display:contents}
+    #startup:disabled :is(.setup,.tools),#startup:disabled + .workspace{display:none}
+  </style>
 </head>
 <body>
   <header></header>
   <main class="wrap">
+    <fieldset id="startup" disabled>
     <div class="row intro">
       <div><div class="eyebrow"><i data-lucide="package"></i>Parcel desk <span>/</span> Support agent</div>
       <h1>Evaluation workbench</h1></div>
@@ -22,10 +27,11 @@
       <div class="actions provenance"><button class="plain" id="source"></button>
         <button class="plain" id="revoke" hidden><i data-lucide="unplug"></i>Revoke tab consent</button></div>
     </div>
-    <section id="summary" aria-label="Run summary"></section>
+    <section id="summary" aria-label="Run summary"><span role="status">Loading recordings...</span></section>
     <div class="row tools"><div id="filters" role="group" aria-label="Filter by outcome"></div>
       <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Find a case" aria-label="Find a case"></label>
     </div>
+    </fieldset>
     <div class="workspace"><section aria-label="Test cases" id="list"></section>
       <aside aria-label="Case inspector" id="detail" tabindex="-1"></aside></div>
   </main>

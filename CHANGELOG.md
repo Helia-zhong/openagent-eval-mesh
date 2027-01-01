@@ -1,5 +1,22 @@
 # Verification log
 
+## 2027-01-01 (Asia/Shanghai) - First click after a registry handoff
+
+The Run button could accept a click before it had a handler. A slow optional engine also held up local scoring. Keep the controls disabled until their handlers are installed and show a loading status instead of empty results. Import the registry client only after approval. The optional chat runtime still starts separately.
+
+| Same browser checks | Previous workbench (`1da82f7` source) | Selected candidate, local |
+| --- | --- | --- |
+| Enabled form controls in main while `app.js` is held (including hidden controls) | 8 | 0 |
+| Cases available while `runtime/engine.js` is held | 0 | 24 |
+| Startup tests across both profiles | 0/4 | 4/4 |
+| Existing consent and revocation tests | 4/4 | 4/4 |
+
+**Reproduction.** Follow the [README](README.md#reproduce). To compare with the baseline, run the same tests against a disposable copy with only `workbench/app.js` and `workbench/index.html` from `1da82f7`, rebuilding locally first. [Startup tests](tests/startup.spec.js) hold one real request at a time, then release it without substituting a response. These are deterministic readiness checks, not page speed measurements. The previous public release `63b04b8` also reproduced all four startup failures.
+
+**Local evidence.** Chrome desktop (1440 x 900) and emulated Pixel 7 (412 x 839), not a physical phone. `npm run e2e -- --repeat-each=2 --workers=2` passed 16/16; `npm test` passed 4/4. With the engine held, v1.2 scored 24/24 locally and denial made zero registry requests. The separate unmodified dual-origin flow returned a `get_suite_cases` receipt for 24 cases, no private fields. Both official local checks passed with `--local-site --scripted-only` (loopback HTTP warning; no live inference).
+
+**Sources checked January 1.** [Playwright's hydration guidance](https://playwright.dev/docs/navigations#hydration) suggests making controls actionable only when scripts are ready. Applied that principle to native controls and tested the first enabled click, without waiting for case rows in the handoff test. [Organizer diff](https://github.com/cognizant-ai-labs/agentic-web/compare/7d00d2bb923befe3646601a513a8fcd0c816bb74...e6dff3da8360aa374c775ca04c8e79b584e14475): only `docs/agentic_websites.md` changed; the pinned checker, runtime and specification are unchanged. [Devpost rules](https://cognizant-agenticweb.devpost.com/rules), [overview](https://cognizant-agenticweb.devpost.com/) and [updates](https://cognizant-agenticweb.devpost.com/updates): the direct HTTP client received a verification page. Deadline on record: January 11, 2027, 08:00 Pacific, equivalent to January 12, 00:00 in Shanghai.
+
 ## 2026-12-31 (Asia/Shanghai) - Consent and repeat runs
 
 **Comparison.** Against the saved pre-change workbench `459bc8e`, run the same `tests/consent.spec.js` in desktop Chrome (1440 x 900) and a Pixel 7 Chrome profile (412 x 839, emulated). See [reproduction commands](README.md#reproduce). To reproduce the baseline in a disposable checkout of this revision, restore only `workbench/app.js`, `workbench/index.html` and `shared/style.css` from `459bc8e` there and rebuild locally.

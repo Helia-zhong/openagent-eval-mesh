@@ -1,7 +1,6 @@
 import {recordings,suites,pack,compare,validateReplies} from './eval/index.js';
 import {mount,$,icon,json,popup,notify} from './shell.js';
 import {selected,showCases} from './cases.js';
-import {fromRegistry} from './peer.js';
 import {registry} from './config.js';
 
 let baseline='v1.0', version='v1.1', report, receipt, imported, busy=false, tabConsent=false;
@@ -85,6 +84,7 @@ $('#run').onclick=async()=>{
     if (!['once','tab'].includes(decision)) return notify('Request declined. No registry contact.');
     tabConsent=decision==='tab';
     $('#run span').textContent='Connecting...';
+    const {fromRegistry}=await import('./peer.js');
     const remote=await fromRegistry(decision);
     commit(version,remote.cases,remote.receipt);
     notify(`Verified ${report.total} registry cases. ${report.passed} passed.`);
@@ -145,3 +145,4 @@ $('#export').onclick=async()=>{
   a.download=`eval-mesh-${version}.${format}`;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+$('#startup').disabled=false;
