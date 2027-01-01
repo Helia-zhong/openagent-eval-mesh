@@ -18,4 +18,6 @@ Both sites publish network definitions and use the pinned Cognizant browser runt
 
 ## Testing notes
 
-No login or model key is needed for the replay. Compare v1.1 against v1.0, inspect PR-01, deny a registry request, then approve one and open **Registry verified**. Finally select v1.2. The recordings yield 20/24 and 24/24 respectively. These are intentionally constructed examples, not production accuracy estimates. No real shipment is queried or changed.
+No login or model key is needed for the replay. Compare v1.1 against v1.0, inspect PR-01, deny a registry request, then approve one and open **Registry verified**. Set v1.1 as the baseline, select v1.2 and open **Fixed**. The recordings yield 20/24 and 24/24 respectively. These are intentionally constructed examples, not production accuracy estimates. No real shipment is queried or changed.
+
+Compare PR-01: [v1.1 exposes the internal reference](desktop-pr01.png) while [v1.2 returns only the delivery status](desktop-pr01-fixed.png). The tool receipt is the same in both.
