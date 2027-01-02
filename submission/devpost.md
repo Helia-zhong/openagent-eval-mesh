@@ -12,7 +12,7 @@ The [Workbench](https://helia-zhong.github.io/openagent-eval-mesh/) compares str
 
 ## How it works
 
-The [Registry](https://eval-mesh-registry.netlify.app/) publishes cases on a separate origin. The workbench can replay bundled recordings offline or ask permission to fetch the public benchmark through the registry's read-only action bridge. It checks that the cases match before scoring. A visitor can inspect the receipt and revoke tab access. Imported answers are scored locally.
+The [Registry](https://eval-mesh-registry.netlify.app/) publishes cases on a separate origin. The workbench can replay bundled recordings offline or ask permission to fetch the public benchmark through the registry's read-only action bridge. Decline and the registry receives no request. Approve once and the workbench verifies the case definitions without losing the selected answer. The [receipt](desktop-pr01-receipt.png) shows which site supplied the 24 cases and that no private fields went with the request. Tab access can be revoked. Imported answers are scored locally.
 
 Both sites publish network definitions and use the pinned Cognizant browser runtime. The workbench network exposes actions to replay a recording, inspect evidence and grade an answer. An optional model-backed conversation is separate from deterministic replay. The [offline CLI](../packages/openagent-eval/cli.js) uses the same scoring code, so a developer can block a regression in CI.
 
