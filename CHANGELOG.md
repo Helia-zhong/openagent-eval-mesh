@@ -1,5 +1,22 @@
 # Verification log
 
+## 2027-01-02 (Asia/Shanghai) - Keep the selected evidence through verification
+
+Approving a registry read used to switch the inspector from PR-01 to GR-01 and erase the active filter and search. The registry checks the same case definitions while the recording and baseline are locked. Re-score those cases and save the receipt, but leave the inspected rows in place. Changing the recording still rebuilds the comparison and drops the old verification label.
+
+| Same browser checks | Previous (`98d67f2` source) | Candidate, local |
+| --- | --- | --- |
+| Filter and search after approval | All, empty | Regressions, `01` |
+| Selected row and inspector after approval | GR-01 / GR-01 | PR-01 / PR-01 |
+| Profiles retaining all four values | 0/2 | 2/2 |
+| Full local browser suite | 8/10 | 10/10, twice |
+
+**Reproduce.** Use the [README commands](README.md#reproduce) and [consent test](tests/consent.spec.js). For the baseline, substitute only `workbench/app.js` from `98d67f2` in a disposable copy before building. In v1.1 select Regressions, search `01`, inspect PR-01, run and allow once. Check the selection before switching to v1.2. Both profiles also reproduced the reset on the previous public release `e86e941`.
+
+**Local evidence.** Chrome desktop (1440 x 900) and Pixel 7 emulation (412 x 839), not a physical phone. `npm run e2e -- --workers=2 --repeat-each=2` passed 20/20; Node tests passed 4/4. Denial made zero registry requests. A real second origin returned 24 cases with no private fields. Separate browser checks covered history, a baseline change, JSON export and local replay. Both pinned official checks passed with `--local-site --scripted-only` (HTTP loopback warning; no live inference).
+
+**Sources, January 2.** [AG Grid on row updates](https://www.ag-grid.com/javascript-data-grid/data-update-row-data/) illustrates keeping a selection by stable row ID. Here the verified rows are identical, so no grid dependency or row rebuild is needed. The [organizer comparison](https://github.com/cognizant-ai-labs/agentic-web/compare/7d00d2bb923befe3646601a513a8fcd0c816bb74...e6dff3da8360aa374c775ca04c8e79b584e14475) shows only the site directory changed relative to the pin, not the MVP, runtime or checker. [Devpost rules](https://cognizant-agenticweb.devpost.com/rules), [event](https://cognizant-agenticweb.devpost.com/) and [updates](https://cognizant-agenticweb.devpost.com/updates): the local HTTP client received a verification screen. The published deadline on record is January 11, 2027 at 08:00 Pacific (January 12, 00:00 Shanghai); the project freeze is January 10, 10:00 Shanghai.
+
 ## 2027-01-01 (Asia/Shanghai) - First click after a registry handoff
 
 The Run button could accept a click before it had a handler. A slow optional engine also held up local scoring. Keep the controls disabled until their handlers are installed and show a loading status instead of empty results. Import the registry client only after approval. The optional chat runtime still starts separately.

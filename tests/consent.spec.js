@@ -42,6 +42,35 @@ test('decline, allow once, then ask again before contact',async({page})=>{
   expect(await run.locator('svg').count()).toBe(1);
 });
 
+test('registry verification preserves the inspected regression until the recording changes',async({page})=>{
+  const {errors,run}=await openDesk(page);
+  const query=page.locator('#query');
+  const inspection=async()=>({
+    filter:await page.locator('#filters [aria-pressed=true]').getAttribute('data-filter'),
+    search:await query.inputValue(),
+    row:await page.locator('#list [aria-pressed=true] code').innerText(),
+    detail:await page.locator('#detail .row code').innerText()
+  });
+  await page.locator('#filters [data-filter=Regressions]').click();
+  await query.fill('01');
+  await page.locator('#list button').filter({hasText:'PR-01'}).click();
+  const before=await inspection();
+  expect(before).toEqual({filter:'Regressions',search:'01',row:'PR-01',detail:'PR-01'});
+  await run.click();
+  await page.getByRole('button',{name:'Allow once'}).click();
+  await expect(page.locator('#source')).toContainText('Registry verified',{timeout:20000});
+  expect(await inspection()).toEqual(before);
+  await expect(page.locator('#detail .negative')).toContainText('internalRef');
+  await expect(page.locator('#source svg')).toHaveCount(2);
+
+  await page.locator('#version').selectOption('v1.2');
+  await expect(query).toHaveValue('');
+  await expect(page.locator('#list button')).toHaveCount(24);
+  await expect(page.locator('.score')).toContainText('24 / 24 passed');
+  await expect(page.locator('#source')).toContainText('Synthetic replay');
+  expect(errors).toEqual([]);
+});
+
 test('tab access is visible, reusable and revocable',async({page})=>{
   const {requests,errors,run}=await openDesk(page);
   const revoke=page.getByRole('button',{name:'Revoke tab consent'});

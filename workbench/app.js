@@ -1,5 +1,6 @@
 import {recordings,suites,pack,compare,validateReplies} from './eval/index.js';
 import {mount,$,icon,json,popup,notify} from './shell.js';
+import {draw} from './icons.js';
 import {selected,showCases} from './cases.js';
 import {registry} from './config.js';
 
@@ -24,11 +25,13 @@ export function state() {
     exercise:pack.find(t=>t.id===id),result:isPublic(version)?report.results.find(r=>r.id===id):'Imported replies are private.'};
 }
 
-function render() {
+function render(verifiedReplay) {
+  $('#source').innerHTML=receipt?`${icon('shield-check')}Registry verified ${icon('chevron-right')}`:`${icon('box')}${isPublic(version)?'Synthetic replay':'Imported replay'} ${icon('chevron-right')}`;
+  // The bridge checked identical cases with the recording and baseline locked. Keep the inspector in place.
+  if (verifiedReplay) return draw();
   const {total,passed,regressions,fixes,results}=report;
   $('#version').value=version;
   $('#baseline').innerHTML=`${icon('bookmark')}Baseline ${baseline} ${icon('chevron-down')}`;
-  $('#source').innerHTML=receipt?`${icon('shield-check')}Registry verified ${icon('chevron-right')}`:`${icon('box')}${isPublic(version)?'Synthetic replay':'Imported replay'} ${icon('chevron-right')}`;
   $('#summary').innerHTML=`<div class="score"><span>Pass rate</span><strong>${Math.round(100*passed/total)}%</strong><small>${passed} / ${total} passed</small></div>
     <div class="suite-map">${suites.map(s=>{
       const group=results.filter(r=>r.id.startsWith(s.id));
@@ -41,14 +44,15 @@ function render() {
   showCases(report,true);
 }
 
-function commit(key, cases=pack, proof=null, save=true) {
-  const next = compare(cases,isPublic(key)?recordings[key]:imported,recordings[baseline]);
-  version=key; report=next; receipt=proof;
+function commit(key, remote=null, save=true) {
+  const next = compare(remote?.cases ?? pack,isPublic(key)?recordings[key]:imported,recordings[baseline]);
+  version=key; report=next;
   if (save) {
+    receipt=remote?.receipt ?? null;
     runs.unshift({version,baseline,passed:report.passed,time:new Date().toLocaleTimeString('en-US'),receipt});
     runs.length=Math.min(runs.length,30);
   }
-  render();
+  render(Boolean(remote));
   return state();
 }
 
@@ -61,13 +65,13 @@ export function setBaseline(key) {
   try { localStorage.setItem('mesh:parcel-v1:baseline',key); }
   catch {return {ok:false,reason:'Browser storage unavailable.'};}
   baseline=key;
-  commit(version,pack,receipt,false);
+  commit(version,null,false);
   notify(`Baseline set to ${key}.`);
   return {ok:true,baseline};
 }
 
 mount(true);
-commit(version,pack,null,false);
+commit(version,null,false);
 $('#version').onchange=e=>commit(e.target.value);
 $('#summary').onclick=e=>{
   const cell=e.target.closest('button');
@@ -86,7 +90,7 @@ $('#run').onclick=async()=>{
     $('#run span').textContent='Connecting...';
     const {fromRegistry}=await import('./peer.js');
     const remote=await fromRegistry(decision);
-    commit(version,remote.cases,remote.receipt);
+    commit(version,remote);
     notify(`Verified ${report.total} registry cases. ${report.passed} passed.`);
   } catch (e) {notify(`Run not saved. ${e.message}`);}
   finally {
